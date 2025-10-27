@@ -1,0 +1,71 @@
+/* src/App.css */
+
+/* --- 1. Define Orbit AI Color Palette --- */
+:root {
+  --color-primary: #007bff; /* Bright Blue (Accent/Action) */
+  --color-dark: #212529; /* Dark Background (Header/Main Background) */
+  --color-text-light: #f8f9fa; /* Light Text */
+  --color-text-dark: #495057; /* Secondary Dark Text */
+  --color-success: #28a745; /* Green (High Chance/Filter Button) */
+  --color-warning: #ffc107; /* Yellow/Orange (Medium Chance) */
+  --color-danger: #dc3545; /* Red (Low Chance/Errors/Clear Filter) */
+  --color-border: #ced4da; /* Light border for inputs */
+  --color-background-soft: #f7f7f7; /* Soft background for zebra striping */
+}
+
+/* --- 2. Global Styles & Typography (Full Screen Layout) --- */
+html, body, #root {
+  height: 100%; 
+}
+
+body {
+  margin: 0; /* Ensures no default margin from the browser */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f1f1f1; 
+  color: var(--color-dark);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex-grow: 1;
+  padding: 40px 0; /* Padding is handled by inner components, main takes full width */
+  width: 100%; /* Ensure main stretches edge-to-edge */
+}
+
+/* --- 3. Base Input/Button Styling (Unchanged) --- */
+input, select, button {
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background-color: var(--color-primary);
+  border: none;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* --- 4. Utility Classes (Unchanged) --- */
+.error-message {
+  color: var(--color-danger);
+  font-weight: bold;
+  margin-top: 15px;
+}
